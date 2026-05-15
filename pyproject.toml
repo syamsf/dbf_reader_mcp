@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dbf-reader-mcp"
+version = "0.1.0"
+description = "MCP server for reading dBASE DBF files"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "dbfread>=2.0.7",
+]
+
+[project.scripts]
+dbf-reader-mcp = "dbf_reader_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dbf_reader_mcp"]
